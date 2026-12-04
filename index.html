@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root{
+    --primary:#0066ff;
+    --bg:#f9fafb;
+    --text:#111;
+    --card:#fff;
+    --radius:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+    font-family:system-ui,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    padding:20px;
+}
+header{
+    text-align:center;
+    margin-bottom:2rem;
+}
+h1{
+    font-size:2.2rem;
+    color:var(--primary);
+}
+p.tagline{
+    font-size:1.1rem;
+    margin-top:.5rem;
+    color:#555;
+}
+.container{
+    max-width:960px;
+    margin:auto;
+}
+.card{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:1.5rem;
+    box-shadow:0 2px 6px rgba(0,0,0,0.1);
+    margin-bottom:1.5rem;
+}
+.toggle{
+    display:flex;
+    align-items:center;
+    gap:1rem;
+}
+.switch{
+    position:relative;
+    width:50px;
+    height:28px;
+}
+.switch input{
+    opacity:0;
+    width:0;
+    height:0;
+}
+.slider{
+    position:absolute;
+    cursor:pointer;
+    top:0;left:0;right:0;bottom:0;
+    background:#ccc;
+    transition:.4s;
+    border-radius:34px;
+}
+.slider:before{
+    position:absolute;
+    content:"";
+    height:22px;width:22px;
+    left:3px;bottom:3px;
+    background:#fff;
+    transition:.4s;
+    border-radius:50%;
+}
+input:checked + .slider{
+    background:var(--primary);
+}
+input:checked + .slider:before{
+    transform:translateX(22px);
+}
+.metric{
+    font-size:1.2rem;
+    margin-top:.5rem;
+}
+.alert{
+    background:#ffefef;
+    color:#c00;
+    padding:.8rem;
+    border-left:4px solid #c00;
+    border-radius:var(--radius);
+    margin-top:1rem;
+    display:none;
+}
+@media (max-width:600px){
+    h1{font-size:1.8rem;}
+}
+</style>
+<title>FeatureGuard – Continuous Flag Testing for DevOps Pipelines</title>
+<meta name="description" content="FeatureGuard runs continuous A/B and feature‑flag tests on deployment, sending instant alerts on metric regressions to keep DevOps and QA pipelines reliable.">
+<meta property="og:title" content="FeatureGuard – Continuous Flag Testing for DevOps Pipelines">
+<meta property="og:description" content="FeatureGuard runs continuous A/B and feature‑flag tests on deployment, sending instant alerts on metric regressions to keep DevOps and QA pipelines reliable.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="FeatureGuard – Continuous Flag Testing for DevOps Pipelines">
+<meta name="twitter:description" content="FeatureGuard runs continuous A/B and feature‑flag tests on deployment, sending instant alerts on metric regressions to keep DevOps and QA pipelines reliable.">
+<link rel="canonical" href="https://achahboune.github.io/featureguard/">
+<meta property="og:url" content="https://achahboune.github.io/featureguard/">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>FeatureGuard</h1>
+        <p class="tagline">Continuous flag testing & real‑time metric regression alerts</p>
+    </header>
+
+    <section class="card">
+        <h2>Live Demo</h2>
+        <div class="toggle">
+            <label for="featureSwitch">Feature flag “New UI”</label>
+            <div class="switch">
+                <input type="checkbox" id="featureSwitch">
+                <span class="slider"></span>
+            </div>
+        </div>
+        <div class="metric" id="metricDisplay">Current conversion rate: <strong>4.2%</strong></div>
+        <div class="alert" id="alertBox">⚠️ Metric regression detected! Conversion dropped below 4.0%.</div>
+    </section>
+
+    <section class="card">
+        <h2>Why FeatureGuard?</h2>
+        <ul>
+            <li>Automated continuous testing of feature flags and A/B experiments.</li>
+            <li>Instant alerts when key metrics regress.</li>
+            <li>Fits naturally into CI/CD pipelines for DevOps and QA teams.</li>
+            <li>Open‑source, no vendor lock‑in.</li>
+        </ul>
+    </section>
+</div>
+
+<script>
+(function(){
+    const switchEl = document.getElementById('featureSwitch');
+    const metricEl = document.getElementById('metricDisplay');
+    const alertEl = document.getElementById('alertBox');
+
+    const baseRate = 4.2; // baseline conversion %
+    const dropRate = 3.7; // simulated regression
+
+    function updateMetric(){
+        const enabled = switchEl.checked;
+        const rate = enabled ? dropRate : baseRate;
+        metricEl.innerHTML = `Current conversion rate: <strong>${rate.toFixed(1)}%</strong>`;
+        if(rate < 4.0){
+            alertEl.style.display = 'block';
+        }else{
+            alertEl.style.display = 'none';
+        }
+    }
+
+    switchEl.addEventListener('change', updateMetric);
+    // initial state
+    updateMetric();
+})();
+</script>
+</body>
+</html>
